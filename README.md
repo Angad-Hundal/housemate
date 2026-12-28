@@ -1,5 +1,37 @@
 # Housemate
 
+## Phase 2 foundation
+
+This repository now contains the Expo Router application foundation, Supabase migrations, auth flows, theme support, and CI scaffolding.
+
+Copy `.env.example` to `.env.local` and set the Supabase and OAuth values before using sign-in or database flows.
+
+```bash
+npm install
+npm run typecheck
+npm test
+npm start
+```
+
+Development builds are required for native sign-in. Expo Go is not used.
+
+Start or stop the Expo development server with the repository scripts:
+
+```bash
+./start.sh
+./stop.sh
+```
+
+The scripts write runtime information to `.housemate.pid` and `.housemate.log`.
+
+## Supabase
+
+```bash
+supabase migration up
+supabase functions deploy reminders --no-verify-jwt
+supabase functions deploy delete-account
+```
+
 ## Phase 1 clickable prototype
 
 The dependency-free prototype demonstrates the planned mobile flows before the Expo application is created in Phase 2.
