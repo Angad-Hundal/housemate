@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Housemate Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone" aria-label="Housemate clickable prototype">
+      <button class="skip-link" id="skip-link" type="button">Skip to app</button>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Maple House</p>
+          <h1 id="screen-title">Home</h1>
+        </div>
+        <button class="icon-button" id="theme-button" type="button" aria-label="Change theme" title="Change theme">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <div class="screen" id="screen" tabindex="-1"></div>
+
+      <nav class="tabs" aria-label="Primary navigation">
+        <button class="tab active" type="button" data-screen="home" aria-current="page">
+          <span aria-hidden="true">⌂</span><span>Home</span>
+        </button>
+        <button class="tab" type="button" data-screen="money">
+          <span aria-hidden="true">$</span><span>Money</span>
+        </button>
+        <button class="tab" type="button" data-screen="chores">
+          <span aria-hidden="true">✓</span><span>Chores</span>
+        </button>
+        <button class="tab" type="button" data-screen="shopping">
+          <span aria-hidden="true">□</span><span>Shopping</span>
+        </button>
+        <button class="tab" type="button" data-screen="house">
+          <span aria-hidden="true">♙</span><span>House</span>
+        </button>
+      </nav>
+    </main>
+
+    <dialog id="flow-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" id="dialog-form">
+        <div class="dialog-header">
+          <h2 id="dialog-title">Add expense</h2>
+          <button class="icon-button" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <div id="dialog-content"></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
