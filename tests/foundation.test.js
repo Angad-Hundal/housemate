@@ -1,0 +1,33 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+
+test('database foundation migration contains RLS and foundation tables', () => {
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/0001_init.sql'), 'utf8');
+  assert.match(migration, /create table public\.profiles/);
+  assert.match(migration, /create table public\.households/);
+  assert.match(migration, /create table public\.members/);
+  assert.match(migration, /alter table public\.households enable row level security/);
+  assert.match(migration, /create function public\.create_household/);
+  assert.match(migration, /create function public\.join_household/);
+  assert.match(migration, /create function public\.remove_member/);
+});
+
+test('Expo foundation exposes automatic themes and all five tabs', () => {
+  const tabs = fs.readdirSync(path.join(root, 'app', '(tabs)'));
+  for (const screen of ['index.tsx', 'money.tsx', 'chores.tsx', 'shopping.tsx', 'house.tsx']) {
+    assert.ok(tabs.includes(screen), `missing ${screen}`);
+  }
+  const appJson = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
+  assert.equal(appJson.expo.userInterfaceStyle, 'automatic');
+});
+
+test('CI runs typecheck, lint, and tests', () => {
+  const ci = fs.readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8');
+  assert.match(ci, /npm run typecheck/);
+  assert.match(ci, /npm run lint/);
+  assert.match(ci, /npm test/);
+});
