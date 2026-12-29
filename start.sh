@@ -5,6 +5,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PID_FILE="$ROOT_DIR/.housemate.pid"
 LOG_FILE="$ROOT_DIR/.housemate.log"
+MODE="${1:-native}"
 
 cd "$ROOT_DIR"
 
@@ -17,11 +18,22 @@ if [[ -f "$PID_FILE" ]]; then
   rm -f "$PID_FILE"
 fi
 
-npm start >"$LOG_FILE" 2>&1 &
+case "$MODE" in
+  native)
+    npm start >"$LOG_FILE" 2>&1 &
+    ;;
+  web)
+    npm run web -- --port 8081 >"$LOG_FILE" 2>&1 &
+    ;;
+  *)
+    echo "Usage: ./start.sh [native|web]"
+    exit 2
+    ;;
+esac
 PID=$!
 echo "$PID" >"$PID_FILE"
 
-echo "Starting Housemate Expo (PID $PID)..."
+echo "Starting Housemate Expo ($MODE mode, PID $PID)..."
 
 for _ in {1..30}; do
   if ! kill -0 "$PID" 2>/dev/null; then

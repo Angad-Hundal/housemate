@@ -50,6 +50,7 @@ Start or stop the Expo development server with the repository scripts:
 ```
 
 The scripts write runtime information to `.housemate.pid` and `.housemate.log`.
+Use `./start.sh web` to explicitly start a browser preview at http://localhost:8081.
 
 ## Supabase
 
