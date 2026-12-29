@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
 
 export const palettes = {
@@ -44,10 +44,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const dark = choice === 'dark' || (choice === 'system' && device === 'dark');
-  const setChoice = (next: Choice) => {
+  const setChoice = useCallback((next: Choice) => {
     setChoiceState(next);
     void AsyncStorage.setItem('theme', next);
-  };
+  }, []);
 
   if (!ready) return null;
   return (
