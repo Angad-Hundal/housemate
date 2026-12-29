@@ -31,3 +31,11 @@ test('CI runs typecheck, lint, and tests', () => {
   assert.match(ci, /npm run lint/);
   assert.match(ci, /npm test/);
 });
+
+test('Phase 3 money migration adds guarded recurring costs', () => {
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/0003_money.sql'), 'utf8');
+  assert.match(migration, /create or replace function public\.insert_expense/);
+  assert.match(migration, /create or replace function public\.add_settlement/);
+  assert.match(migration, /create or replace function public\.add_recurring_expense/);
+  assert.match(migration, /revoke insert, update, delete on public\.recurring_expenses/);
+});
