@@ -1,0 +1,17 @@
+appId: app.housemate
+---
+- launchApp
+- assertVisible: "Housemate"
+- assertVisible: "Continue with Google"
+- tapOn: "Create a house"
+- inputText: "Beta House"
+- tapOn: "Create house"
+- assertVisible: "Members"
+- tapOn: "Money"
+- assertVisible: "Add your first shared cost"
+- tapOn: "Chores"
+- assertVisible: "Create your first rotation"
+- tapOn: "Shopping"
+- assertVisible: "Nothing to buy"
+- tapOn: "House"
+- assertVisible: "Appearance"
