@@ -49,3 +49,20 @@ test('Phase 4 migration guards household task writes', () => {
   assert.match(migration, /create or replace function public\.update_house_rules/);
   assert.match(migration, /revoke insert, update, delete on public\.shopping_items, public\.supplies/);
 });
+
+test('Phase 5 includes reminders, export, deletion, privacy, and backups', () => {
+  const reminders = fs.readFileSync(path.join(root, 'supabase/functions/reminders/index.ts'), 'utf8');
+  const deletion = fs.readFileSync(path.join(root, 'supabase/functions/delete-account/index.ts'), 'utf8');
+  const exportFile = fs.readFileSync(path.join(root, 'src/lib/export.ts'), 'utf8');
+  const backup = fs.readFileSync(path.join(root, '.github/workflows/backup.yml'), 'utf8');
+  const privacy = fs.readFileSync(path.join(root, 'site/privacy.html'), 'utf8');
+
+  assert.match(reminders, /CRON_SECRET/);
+  assert.match(reminders, /quiet_start/);
+  assert.match(reminders, /getReceipts/);
+  assert.match(deletion, /revokeApple/);
+  assert.match(exportFile, /Sharing\.shareAsync/);
+  assert.match(backup, /pg_dump/);
+  assert.match(backup, /AES256/);
+  assert.match(privacy, /28 days/);
+});

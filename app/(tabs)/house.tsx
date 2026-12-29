@@ -218,6 +218,13 @@ export default function House() {
       <Pressable
         accessibilityRole="button"
         style={[styles.secondary, { marginTop: 20 }]}
+        onPress={() => router.push('/settings')}
+      >
+        <Text style={styles.secondaryText}>Settings</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        style={[styles.secondary, { marginTop: 8 }]}
         onPress={() => void signOut()}
       >
         <Text style={styles.secondaryText}>Sign out</Text>

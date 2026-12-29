@@ -8,6 +8,10 @@ The Money experience now supports expense entry and editing, equal/exact/percent
 
 The app now includes chore rotations, completion and undo, away dates, shopping items, low supplies, house rules, and Home summaries. Household task writes are routed through guarded Supabase functions.
 
+## Phase 5 reminders and store readiness
+
+The app now includes opt-in push reminder registration, reminder preference and quiet-hour settings, household JSON export, account deletion confirmation, Sentry initialization, and privacy/support/deletion web pages. The repository includes an encrypted weekly Supabase backup workflow.
+
 ## Phase 2 foundation
 
 This repository now contains the Expo Router application foundation, Supabase migrations, auth flows, theme support, and CI scaffolding.

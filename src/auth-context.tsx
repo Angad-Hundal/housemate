@@ -31,6 +31,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = async () => {
+    if (session?.user.id) {
+      await supabase.from('push_tokens').delete().eq('user_id', session.user.id);
+    }
     await supabase.auth.signOut();
   };
 
