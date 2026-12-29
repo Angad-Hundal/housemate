@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from '../src/auth-context';
+import { HouseholdProvider } from '../src/household-context';
 import { ThemeProvider, useTheme } from '../src/theme';
 
 const queryClient = new QueryClient({
@@ -21,6 +22,9 @@ function RootStack() {
         <Stack.Screen name="start" />
         <Stack.Screen name="join" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="money/new" options={{ presentation: 'modal', title: 'Add expense' }} />
+        <Stack.Screen name="money/settle" options={{ presentation: 'modal', title: 'Settle up' }} />
+        <Stack.Screen name="money/recurring" options={{ presentation: 'modal', title: 'Monthly costs' }} />
       </Stack>
     </>
   );
@@ -30,9 +34,11 @@ export default function Layout() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <QueryClientProvider client={queryClient}>
-          <RootStack />
-        </QueryClientProvider>
+        <HouseholdProvider>
+          <QueryClientProvider client={queryClient}>
+            <RootStack />
+          </QueryClientProvider>
+        </HouseholdProvider>
       </AuthProvider>
     </ThemeProvider>
   );

@@ -4,11 +4,13 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { supabase } from '../src/lib/supabase';
 import { stylesFor } from '../src/lib/theme-style';
 import { useTheme } from '../src/theme';
+import { useHousehold } from '../src/household-context';
 
 export default function Join() {
   const params = useLocalSearchParams<{ mode?: string; code?: string }>();
   const creating = params.mode === 'create';
   const { colors } = useTheme();
+  const { setHouseholdId } = useHousehold();
   const styles = stylesFor(colors);
   const [name, setName] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -27,6 +29,7 @@ export default function Join() {
           p_display: displayName.trim(),
         });
         if (rpcError) throw rpcError;
+        setHouseholdId(String(data));
         router.replace(`/(tabs)/house?householdId=${data}`);
       } else {
         if (code.trim().length < 1 || displayName.trim().length < 1) throw new Error('Enter the invite code and display name.');
@@ -35,6 +38,7 @@ export default function Join() {
           p_display: displayName.trim(),
         });
         if (rpcError) throw rpcError;
+        setHouseholdId(String(data));
         router.replace(`/(tabs)/house?householdId=${data}`);
       }
     } catch (caught) {

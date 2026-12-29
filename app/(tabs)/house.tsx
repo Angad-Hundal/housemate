@@ -5,6 +5,7 @@ import { useAuth } from '../../src/auth-context';
 import { supabase } from '../../src/lib/supabase';
 import { stylesFor } from '../../src/lib/theme-style';
 import { Choice, useTheme } from '../../src/theme';
+import { useHousehold } from '../../src/household-context';
 
 type Household = { id: string; name: string; rules: string };
 
@@ -12,6 +13,7 @@ export default function House() {
   const { householdId } = useLocalSearchParams<{ householdId?: string }>();
   const { colors, choice, setChoice, dark } = useTheme();
   const { signOut } = useAuth();
+  const { setHouseholdId } = useHousehold();
   const styles = stylesFor(colors);
   const [household, setHousehold] = useState<Household | null>(null);
   const [members, setMembers] = useState<{ id: string; display_name: string; role: string }[]>([]);
@@ -20,6 +22,7 @@ export default function House() {
 
   useEffect(() => {
     if (!householdId) return;
+    setHouseholdId(householdId);
     void Promise.all([
       supabase.from('households').select('id,name,rules').eq('id', householdId).single(),
       supabase.from('members').select('id,display_name,role').eq('household_id', householdId).is('left_at', null),
@@ -30,7 +33,7 @@ export default function House() {
       setMembers(memberResult.data ?? []);
       setLoading(false);
     });
-  }, [householdId]);
+  }, [householdId, setHouseholdId]);
 
   const leave = async () => {
     const current = members.find(member => member.role === 'owner');

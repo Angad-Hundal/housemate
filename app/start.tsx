@@ -5,10 +5,12 @@ import { useAuth } from '../src/auth-context';
 import { supabase, supabaseConfigured } from '../src/lib/supabase';
 import { stylesFor } from '../src/lib/theme-style';
 import { useTheme } from '../src/theme';
+import { useHousehold } from '../src/household-context';
 
 export default function Start() {
   const { session } = useAuth();
   const { colors } = useTheme();
+  const { setHouseholdId } = useHousehold();
   const styles = stylesFor(colors);
   const [households, setHouseholds] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(supabaseConfigured);
@@ -47,7 +49,10 @@ export default function Start() {
               key={household.id}
               style={styles.card}
               accessibilityRole="button"
-              onPress={() => router.replace(`/(tabs)/house?householdId=${household.id}`)}
+              onPress={() => {
+                setHouseholdId(household.id);
+                router.replace(`/(tabs)/house?householdId=${household.id}`);
+              }}
             >
               <Text style={{ color: colors.text, fontWeight: '800', fontSize: 18 }}>{household.name}</Text>
               <Text style={[styles.subtitle, { marginTop: 4 }]}>Open house</Text>
