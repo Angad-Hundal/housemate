@@ -1,5 +1,20 @@
 # Housemate
 
+## Phase 6 beta operations
+
+Beta readiness assets are:
+
+- `BETA.md` for recruitment, weekly checks, success targets, and incident gates
+- `STORE_REVIEW.md` for Apple and Google review accounts and store metadata
+- `.maestro/beta-smoke.yaml` for the cross-platform beta smoke flow
+- `supabase/tests/permissions.sql` for outsider and removed-member permission tests
+- `scripts/beta-status.js` for the week-4 beta exit report
+
+```bash
+npm run test:beta
+node scripts/beta-status.js beta-report.json
+```
+
 ## Phase 3 money
 
 The Money experience now supports expense entry and editing, equal/exact/percentage splits, balances, suggested payments, settlements, and monthly recurring costs. Money writes go through Supabase functions; the app blocks saving while offline and refreshes through Realtime.
