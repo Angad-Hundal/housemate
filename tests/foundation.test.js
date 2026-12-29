@@ -39,3 +39,13 @@ test('Phase 3 money migration adds guarded recurring costs', () => {
   assert.match(migration, /create or replace function public\.add_recurring_expense/);
   assert.match(migration, /revoke insert, update, delete on public\.recurring_expenses/);
 });
+
+test('Phase 4 migration guards household task writes', () => {
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/0004_household_tasks.sql'), 'utf8');
+  assert.match(migration, /create or replace function public\.create_chore/);
+  assert.match(migration, /create or replace function public\.set_away/);
+  assert.match(migration, /create or replace function public\.add_shopping_item/);
+  assert.match(migration, /create or replace function public\.add_supply/);
+  assert.match(migration, /create or replace function public\.update_house_rules/);
+  assert.match(migration, /revoke insert, update, delete on public\.shopping_items, public\.supplies/);
+});

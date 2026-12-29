@@ -4,6 +4,10 @@
 
 The Money experience now supports expense entry and editing, equal/exact/percentage splits, balances, suggested payments, settlements, and monthly recurring costs. Money writes go through Supabase functions; the app blocks saving while offline and refreshes through Realtime.
 
+## Phase 4 household tasks
+
+The app now includes chore rotations, completion and undo, away dates, shopping items, low supplies, house rules, and Home summaries. Household task writes are routed through guarded Supabase functions.
+
 ## Phase 2 foundation
 
 This repository now contains the Expo Router application foundation, Supabase migrations, auth flows, theme support, and CI scaffolding.
